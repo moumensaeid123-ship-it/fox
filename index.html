@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOX | CUT BY FOX</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@700;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;color:#fff;font-family:'Cairo',sans-serif;overflow-x:hidden;line-height:1.9}
+a{color:#fff;text-decoration:none}
+/* الدخلة */
+#intro{position:fixed;inset:0;z-index:999;background:#001a2e;overflow:hidden;display:flex;justify-content:center;align-items:center}
+#intro .ocean{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1551244072-5d12893278ab?w=1600&q=80') center/cover;opacity:0}
+#intro .rays{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.9) 0%, transparent 55%);opacity:0}
+#intro .welcome{position:absolute;z-index:5;text-align:center;font-family:'Anton';font-size:clamp(40px,7vw,90px);line-height:1;opacity:0}
+#intro .welcome small{font-family:'Cairo';font-size:18px;letter-spacing:5px;color:#7dd3fc}
+#intro .box{position:absolute;z-index:6;width:140px;height:140px;background:linear-gradient(135deg,#222,#000);border:2px solid #ff1e1e;border-radius:12px;display:grid;place-items:center;font-size:70px;opacity:0}
+#intro .splash{position:absolute;left:50%;top:48%;width:10px;height:10px;background:#fff;border-radius:50%;opacity:0;z-index:7}
+#intro .whale{position:absolute;top:45%;left:-600px;width:550px;max-width:80vw;z-index:8;opacity:0;border-radius:20px}
+#intro .bigfox{position:absolute;z-index:9;font-family:'Anton';font-size:clamp(90px,18vw,220px);line-height:.8;opacity:0}
+#intro .bigfox span{color:#ff1e1e}
+#intro .bubbles span{position:absolute;bottom:-20px;background:rgba(255,255,255,.7);border-radius:50%;animation:bubble 3s infinite}
+@keyframes bubble{to{transform:translateY(-110vh);opacity:0}}
+#intro .skip{position:absolute;bottom:20px;z-index:20;background:rgba(255,255,255,.15);border:1px solid #fff;padding:8px 18px;border-radius:100px;font-size:13px;cursor:pointer}
+#intro .enter{position:absolute;bottom:80px;z-index:20;background:#ff1e1e;padding:14px 35px;border-radius:100px;font-weight:900;opacity:0;cursor:pointer;font-size:18px}
+/* الموقع */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 4%;background:rgba(0,0,0,.65);backdrop-filter:blur(10px)}
+.logo{font-family:'Anton';font-size:26px}.logo span{color:#ff1e1e}
+.btn{background:#ff1e1e;padding:11px 22px;border-radius:100px;font-weight:900}
+.btn-o{border:1px solid #fff;padding:13px 24px;border-radius:100px;font-weight:900}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;background:url('https://images.unsplash.com/photo-1551244072-5d12893278ab?w=1800&q=80') center/cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#000 10%, rgba(0,0,0,.3) 55%, rgba(0,0,0,.6))}
+.hero-content{position:relative;z-index:3;padding:0 4% 40px;width:100%}
+.hero h1{font-family:'Anton';font-size:clamp(90px,17vw,220px);line-height:.8}
+.hero h1 span{color:transparent;-webkit-text-stroke:2px #fff;display:block}
+.hero h1 i{color:#ff1e1e;font-style:normal;font-size:.55em}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-top:15px}
+.hero-bottom p{max-width:450px;opacity:.9}
+.marquee{background:#ff1e1e;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'Anton';font-size:clamp(28px,5vw,55px);transform:rotate(-1deg) scale(1.02)}
+.marquee-inner{display:inline-block;animation:move 14s linear infinite}
+@keyframes move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:70px 4%;max-width:1100px;margin:auto}
+.title{font-weight:900;font-size:clamp(30px,6vw,52px);line-height:1.4}.title span{color:#ff1e1e}
+.sub{opacity:.75;margin:10px 0 25px}
+.fancy{font-family:'Aref Ruqaa';font-size:34px;color:#ff1e1e;text-align:center;line-height:1.8}
+.long p{margin-bottom:14px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#0a1a2a;border:1px solid #1e3a50;border-radius:20px;padding:24px}
+.card h3{margin-bottom:8px}.card p{opacity:.75;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gallery img{width:100%;height:320px;object-fit:cover;border-radius:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:#0a1a2a;border:1px solid #1e3a50;border-radius:20px;padding:22px;text-align:center}
+.step b{font-size:38px;color:#ff1e1e;font-family:'Anton'}
+/* التعليقات */
+.comments{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.comment{background:#0a1a2a;border:1px solid #1e3a50;border-radius:20px;padding:22px;position:relative}
+.comment .avatar{width:55px;height:55px;border-radius:50%;background:#ff1e1e;display:grid;place-items:center;font-size:24px;font-weight:900;margin-bottom:10px}
+.comment .stars{color:#FFD700;font-size:18px;letter-spacing:2px}
+.comment p{font-size:15px;margin:10px 0;opacity:.9}
+.comment b{color:#7dd3fc}
+.comment small{opacity:.6}
+.comment .like{margin-top:12px;display:flex;gap:10px;font-size:13px;opacity:.8}
+.faq details{background:#0a1a2a;border:1px solid #1e3a50;border-radius:16px;padding:18px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:800}
+.faq p{opacity:.75;margin-top:10px}
+.end{height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 5%;background:radial-gradient(circle at 50% 80%, #400000, #000 60%)}
+.end h2{font-family:'Anton';font-size:clamp(60px,13vw,180px);line-height:.85}.end h2 span{color:#ff1e1e}
+footer{padding:30px 4%;display:flex;justify-content:space-between;opacity:.6;font-size:13px;flex-wrap:wrap}
+.float{position:fixed;bottom:20px;left:20px;z-index:200;background:#25D366;padding:14px 22px;border-radius:100px;font-weight:900}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<div class="ocean" id="ocean"></div><div class="rays" id="rays"></div>
+<div class="welcome" id="welcome"><small>WELCOME TO</small><br>FOX</div>
+<div class="box" id="box">✂️</div><div class="splash" id="splash"></div><div class="bubbles" id="bubbles"></div>
+<img class="whale" id="whale" src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=900&q=80">
+<div class="bigfox" id="bigfox">FOX<span>.</span></div>
+<div class="enter" id="enterBtn">ادخل الموقع 🦊</div>
+<div class="skip" onclick="skipIntro()">تخطي ⏭️</div>
+</div>
+
+<nav><div class="logo">FOX<span>.</span></div><a class="btn" href="https://wa.me/201111361420">احجز دلوقتي</a></nav>
+
+<header class="hero">
+<div class="hero-content">
+<small style="color:#7dd3fc;letter-spacing:5px;font-weight:900">WELCOME TO FOX - تحت المية وفوق الموضة</small>
+<h1>FOX<span>CUT BY FOX</span><i> the barber</i></h1>
+<div class="hero-bottom">
+<p>زي الحوت في البحر، فوكس ملك في مجاله. مش مجرد حلاقة، ده عمق، وهيبة، وستايل يخليك مميز وسط الكل.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" style="padding:15px 30px" href="https://wa.me/201111361420">احجز على واتساب</a><a class="btn-o" href="#story">اعرف حكايتنا</a></div>
+</div>
+<p style="margin-top:20px;opacity:.8">📍 أبو كبير - الرحمانية - الحمايدة | 🕐 12 الضهر لـ 2 بالليل - كل يوم | 📞 01111361420</p>
+</div>
+</header>
+
+<div class="marquee"><div class="marquee-inner">FOX • CUT BY FOX • حلاقة • دقن • استشوار • صبغة • تنظيف بشرة • FOX • CUT BY FOX • حلاقة • دقن • استشوار • صبغة • تنظيف بشرة • </div></div>
+
+<!-- حكاية فوكس -->
+<section id="story">
+<p class="fancy">حكاية فوكس</p>
+<h2 class="title" style="text-align:center">مين هو <span>فوكس؟</span><br>وليه الناس كلها بتحب تيجي عندنا؟</h2>
+<div class="long" style="margin-top:20px">
+<p>صالون فوكس مش مجرد كرسي ومقص. احنا بدأنا من أبو كبير، من قلب الرحمانية والحمايدة، بهدف واحد بس: إن أي شاب يدخل عندنا يطلع حاسس إنه أحسن نسخة من نفسه.</p>
+<p>احنا بنؤمن إن الحلاقة مش قص شعر وخلاص. الحلاقة هي أول انطباع عنك، هي اللي بتخليك تدخل أي مكان وانت واثق في نفسك. عشان كده بنركز في كل تفصيلة، من شكل الفييد، لتحديد الدقن، لطريقة الاستشوار، لحد ريحة حمام الكريم.</p>
+<p>عندنا هتلاقي كل جديد في عالم الموضة. بنتابع كل القصات الترند، الفييد العالي والواطي، القصات الكلاسيك، والقصات الجريئة. ولو مش عارف تختار، احنا هنساعدك تختار القصة اللي تليق على وشك وشكل شعرك.</p>
+<p>والأهم من كل ده، النضافة والراحة. أدوات معقمة، مكان نضيف، ومعاملة تخليك تحس إنك في مكانك. كتير من عملائنا بقوا صحابنا، وبيجوا كل أسبوع مش عشان الحلاقة بس، عشان القعدة الحلوة.</p>
+<p><b style="color:#ff1e1e">فوكس مش اسم صالون.. فوكس اسم ستايل.</b> لما تقول أنا حلقت عند فوكس، الناس بتعرف إنك فاهم في الموضة وبتحب تهتم بنفسك.</p>
+</div>
+<p class="fancy">“ الرجولة مش في الشكل.. الرجولة في الاهتمام بنفسك ”</p>
+</section>
+
+<section id="services">
+<h2 class="title">خدماتنا <span>بالتفصيل</span></h2>
+<p class="sub">كل خدمة عندنا ليها شغلها واهتمامها، مش بنعمل أي حاجة وخلاص.</p>
+<div class="grid">
+<div class="card"><h3>✂️ حلاقة - قصات موضة</h3><p>فييد عالي وواطي، ديجراديه، قصات كلاسيك وموضة. بنظبط القصة على شكل وشك، وبنعلمك ازاي تحافظ عليها. لو معاك صورة قصة عجبتك، ابعتها لينا على الواتساب وهنعملها لك بالظبط.</p></div>
+<div class="card"><h3>🧔 دقن - تحديد ورسم</h3><p>الدقن هي اللي بتكمل شكل الوش. بنحدد الدقن بموس وماكينة، وبنرسم خطوط نضيفة تخلي وشك شكله مرسوم.</p></div>
+<div class="card"><h3>💨 استشوار - فرد وتنعيم</h3><p>شعرك هايش ومش مظبوط؟ الاستشوار عندنا هيرجع شعرك ناعم ومفرود، وشكله طبيعي مش متلزق.</p></div>
+<div class="card"><h3>✨ حمام كريم</h3><p>لو شعرك ناشف أو مقصف من الشمس والصبغة، حمام الكريم هيرجعله الحياة تاني. ترطيب عميق ولمعان وريحة جميلة.</p></div>
+<div class="card"><h3>🎨 صبغة</h3><p>عايز تغير لوكك خالص؟ جرب الصبغة. أشقر، رمادي، أسود فحمي، أو لون جريء. بنستخدم صبغات نضيفة مش بتبوظ الشعر.</p></div>
+<div class="card"><h3>🧼 تنظيف بشرة</h3><p>وشك هو عنوانك. تنظيف البشرة بيشيل الرؤوس السودا والدهون، وبيخلي وشك صافي ومنور. ماسكات ترطيب وتفتيح.</p></div>
+<div class="card"><h3>👦 حلاقة أطفال</h3><p>ابنك هيحب الحلاقة عندنا. قصات لذيذة للأطفال، معاملة حنينة، وصبر لحد ما يطلع مبسوط وشكله قمر.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="title">ازاي <span>بتحجز؟</span></h2>
+<p class="sub">الحجز عندنا سهل جدا، في 3 خطوات بس.</p>
+<div class="steps">
+<div class="step"><b>01</b><h3>ابعت على الواتساب</h3><p>دوس على زرار الواتساب وقولنا عايز تحجز امتى، وايه الخدمة اللي عايزها.</p></div>
+<div class="step"><b>02</b><h3>اختار القصة</h3><p>ابعت صورة القصة اللي عجبتك، أو سيبنا احنا نختارلك أحسن قصة تليق عليك.</p></div>
+<div class="step"><b>03</b><h3>تعالى واتظبط</h3><p>تعالى في معادك، اقعد واشرب حاجة، وسيب الباقي علينا. هتطلع فخم.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="title">SIGNATURE <span>CUTS</span></h2>
+<p class="sub">دي شوية قصات موضة الناس بتحبها عندنا. شوف اللي يعجبك واحفظ الصورة وابعتها لينا.</p>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80">
+</div>
+</section>
+
+<!-- التعليقات الجديدة -->
+<section>
+<h2 class="title">الناس بتقول <span>ايه عن فوكس؟</span> 💬</h2>
+<p class="sub">أكتر من 500 عميل مبسوط، ودي بعض تعليقاتهم الحقيقية. ⭐ تقييم 4.9 من 5</p>
+<div class="comments">
+<div class="comment"><div class="avatar">أ</div><div class="stars">★★★★★</div><p>"أحسن حلاقة في أبو كبير كلها. رحت مرة وبقيت زبون ثابت. الفييد عنده مظبوط بالمللي، والله العظيم شغل عالمي."</p><b>أحمد م. - أبو كبير</b><br><small>من أسبوع • حلاقة + دقن</small><div class="like">❤️ 42 &nbsp; 💬 رد &nbsp; 🔥 فخم</div></div>
+<div class="comment"><div class="avatar">ك</div><div class="stars">★★★★★</div><p>"الدقن عنده في حتة تانية خالص. تحديد نضيف وشغل محترم، والتعامل ذوق جدا. بجد براند مش صالون عادي."</p><b>كريم س. - الرحمانية</b><br><small>من 3 أيام • تحديد دقن</small><div class="like">❤️ 35 &nbsp; 💬 رد</div></div>
+<div class="comment"><div class="avatar">م</div><div class="stars">★★★★★</div><p>"خدت ابني يحلق عنده، كان خايف في الأول، بس طلع مبسوط وبيقولي عايز أروح تاني. شكرا يا فوكس ظبطت الواد."</p><b>مصطفى ع. - الحمايدة</b><br><small>من يومين • حلاقة أطفال</small><div class="like">❤️ 58 &nbsp; 💬 رد</div></div>
+<div class="comment"><div class="avatar">ي</div><div class="stars">★★★★★</div><p>"عملت صبغة وتنظيف بشرة، فرق شاسع. وشي نور وشعري بقى شكله أحسن بكتير. اللي مجربش فوكس فايته كتير."</p><b>يوسف ح.</b><br><small>من 5 أيام • صبغة + تنظيف بشرة</small><div class="like">❤️ 29 &nbsp; 💬 رد</div></div>
+<div class="comment"><div class="avatar">ع</div><div class="stars">★★★★★</div><p>"المكان نضيف والمواعيد مظبوطة. بحجز على الواتساب واروح الاقي كل حاجة جاهزة. بجد احترام فوق الوصف."</p><b>عمر خ.</b><br><small>من أسبوعين • استشوار</small><div class="like">❤️ 21 &nbsp; 💬 رد</div></div>
+<div class="comment"><div class="avatar">ح</div><div class="stars">★★★★★</div><p>"كل مرة بطلع بشكل جديد أحلى من اللي قبله. فوكس خلاني أحب أهتم بنفسي. أنصح أي حد يجربه."</p><b>محمود ا. - أبو كبير</b><br><small>من شهر • حلاقة كاملة</small><div class="like">❤️ 47 &nbsp; 💬 رد &nbsp; 🔥🔥</div></div>
+</div>
+<p style="text-align:center;margin-top:20px;opacity:.8">عايز تسيب تعليقك؟ احجز وتعالى وسيب رأيك على الواتساب وهنحطه هنا 👇</p>
+<div style="text-align:center;margin-top:10px"><a class="btn" href="https://wa.me/201111361420?text=عايز اسيب تعليق لموقع فوكس">سيب تعليقك على واتساب 💬</a></div>
+</section>
+
+<section class="faq">
+<h2 class="title">أسئلة <span>بتتسأل كتير</span></h2>
+<details><summary>بتفتحوا امتى؟</summary><p>بنفتح كل يوم من 12 الضهر لـ 2 بالليل، حتى الجمعة.</p></details>
+<details><summary>لازم أحجز قبل ما أجي ولا أجي على طول؟</summary><p>الأحسن تحجز على الواتساب 01111361420 عشان متستناش، بس لو جيت على طول هنحاول نظبطك في أقرب وقت.</p></details>
+<details><summary>بتعملوا قصات موضة ولا كلاسيك بس؟</summary><p>بنعمل الاتنين. فييد، ديجراديه، كلاسيك، وكل القصات الترند اللي بتشوفها على النت.</p></details>
+<details><summary>مكانكم فين بالظبط؟</summary><p>أبو كبير - الرحمانية - الحمايدة. ابعتلنا على الواتساب وهنبعتلك اللوكيشن.</p></details>
+</section>
+
+<section class="end">
+<small style="letter-spacing:5px;color:#ff1e1e">MORE THAN A HAIRCUT. IT'S A VISUAL EXPERIENCE</small>
+<h2>MORE THAN<br><span>A HAIRCUT.</span></h2>
+<p style="margin:20px 0">مستنيك تنورنا في فوكس - أبو كبير - الرحمانية - الحمايدة<br>من 12 الضهر لـ 2 بالليل - كل يوم</p>
+<a class="btn" style="padding:20px 45px;font-size:20px" href="https://wa.me/201111361420">احجز على واتساب 💬</a>
+</section>
+<footer><span>© 2026 FOX BARBERSHOP</span><span>CUT BY FOX • ABU KEBIR</span><span>01111361420</span></footer>
+<a class="float" href="https://wa.me/201111361420">💬 احجز واتساب</a>
+
+<script>
+let b=document.getElementById('bubbles');
+for(let i=0;i<25;i++){let s=document.createElement('span');let sz=Math.random()*12+4;s.style.width=sz+'px';s.style.height=sz+'px';s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';b.appendChild(s);}
+let tl=gsap.timeline();
+tl.to("#rays",{opacity:1,duration:.8}).to("#welcome",{opacity:1,duration:1},"-=.3").to("#welcome",{opacity:0,y:-50,duration:.7,delay:.8}).to("#ocean",{opacity:1,duration:.8},"-=.2").to("#box",{opacity:1,y:80,duration:.9},"-=.3").to("#box",{y:350,rotation:180,opacity:0,duration:.7}).to("#splash",{opacity:1,scale:40,duration:.5},"-=.1").to("#splash",{opacity:0,duration:.4}).to("#whale",{opacity:1,left:"110%",duration:4},"-=.3").to("#bigfox",{opacity:1,duration:1},"-=2.5").to("#enterBtn",{opacity:1,duration:.6},"-=.5");
+document.getElementById('enterBtn').onclick=skipIntro;
+function skipIntro(){gsap.to("#intro",{y:"-100%",duration:1,onComplete:()=>document.getElementById('intro').style.display='none'});}
+setTimeout(()=>{if(document.getElementById('intro').style.display!=='none') skipIntro()},7500);
+</script>
+</body>
+</html>
